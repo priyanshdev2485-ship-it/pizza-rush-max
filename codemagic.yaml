@@ -1,0 +1,16 @@
+workflows:
+  android-build:
+    name: Build PizzaRushMax APK & AAB
+    scripts:
+      - name: Unzip project and build
+        script: |
+          unzip -o "PizzaRushMax-Flutter-Project.zip"
+          SUBDIR=$(find . -maxdepth 2 -name "pubspec.yaml" -exec dirname {} \; | head -n 1)
+          cd "$SUBDIR"
+          flutter pub get
+          flutter build apk --release
+          flutter build appbundle --release
+    artifacts:
+      - "**/build/app/outputs/flutter-apk/*.apk"
+      - "**/build/app/outputs/bundle/release/*.aab"
+      

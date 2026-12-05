@@ -14,8 +14,5 @@ workflows:
           flutter build appbundle --release
           mkdir -p /Users/builder/clone/output
           cp build/app/outputs/flutter-apk/*.apk /Users/builder/clone/output/
-          cp build/app/outputs/bundle/release/*.aab /Users/builder/clone/output/
-    artifacts:
-      - output/*.apk
-      - output/*.aab
-      
+          cp build/app/outputs/bundle/release/*.aab /Users/bu
+          

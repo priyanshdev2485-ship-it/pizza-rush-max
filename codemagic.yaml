@@ -9,6 +9,7 @@ workflows:
           cd $SUBDIR
           flutter create .
           flutter pub get
+          flutter pub upgrade google_mobile_ads
           flutter build apk --release
           flutter build appbundle --release
           mkdir -p /Users/builder/clone/output
